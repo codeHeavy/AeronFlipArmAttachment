@@ -1,26 +1,22 @@
 """
-FLIP-UP ARMREST ENCLOSURE (CadQuery — Ergonomic & Rod-Retention Edition)
+FLIP-UP ARMREST ENCLOSURE (CadQuery — Tapered Aeron-Matched Edition)
 ==========================================================================
-Converted from flip_up_armrest_enclosure_12.scad with ergonomic, aesthetic,
-and stiffening-rod retention upgrades while preserving 100% of the verified
-mounting hole positions, diameters, heights, and hinge geometry.
-
-KEY UPGRADES:
-  1) Center stiffening rod (Y = 0):
-       - Terminates cleanly before the left mounting screw hole (no intersection).
-       - Captive retention without duct tape:
-           a) Counterbored entry on the back of the door knuckle + matching
-              printable press-fit end plug (`rod_retainer_plug()`).
-           b) Hidden underside M3 self-tapping set-screw hole (`Ø2.8 mm`)
-              clamping directly onto the rod (invisible when closed).
-  2) Ergonomics & aesthetics (all mounting interfaces unchanged):
-       - Larger 16 mm corner radius harmonizing with the curved Aeron bracket.
-       - Print-friendly 45° edge chamfers on door top, body bottom (clears
-         bracket rim + prevents elephant's foot), and collar parting seam.
-       - 45° support-free sculptural gussets under the body's hinge knuckles.
-       - Ergonomic front (+X) finger-lift bevel on the door underside.
-       - Taller (4 mm) corner locating pins nested concentrically inside the
-         rounded inner corners with 1 mm self-centering lead-in chamfers.
+Converted from flip_up_armrest_enclosure_12.scad with:
+  1) Tapered Aeron-matched teardrop/stadium silhouette (from TopView.jpg):
+       - Full 70 mm width at the rear (-X) lobe covering the left post and
+         alignment hole, with a 34 mm flat landing for the 29 mm hinge.
+       - Smooth G1 tangent-continuous taper down to a 48 mm semicircular
+         nose (R24) at the front (+X) end.
+       - Uniform 3.0 mm parallel-offset hollow collar wall.
+       - Print-friendly 45° edge chamfers (door top, body bottom, collar rim),
+         support-free 45° hinge gussets, and a front finger-lift bevel.
+  2) Center stiffening rod (Y = 0) + no-tape retention:
+       - Terminates cleanly before the left mounting screw hole (-28.375 mm).
+       - Counterbored back entry + printable press-fit retainer plug.
+       - Hidden underside M3 self-tapping set-screw hole (Ø2.8 mm).
+  3) 100% preserved mounting fit:
+       - All post holes, alignment hole, screw/counterbore positions,
+         heights, and hinge dimensions are completely unchanged.
 
 Usage:
   - In CQ-editor / OCP CAD Viewer: run directly (uses `show_object` if present).
@@ -60,22 +56,26 @@ small_hole_offset_x: float = -7.0  # position of the 3rd hole, relative to LEFT 
 small_hole_offset_y: float = -13.0
 
 bracket_plate_length: float = 90.0  # long axis of the bracket's top plate
-bracket_plate_width: float = 58.0   # short axis of the bracket's top plate
+bracket_plate_width: float = 58.0   # short axis of the bracket's top plate (rear lobe)
 
 # ==========================================================================
-# ENCLOSURE BODY
+# ENCLOSURE BODY (Tapered Aeron-matched silhouette)
 # ==========================================================================
 wall_thickness: float = 3.0
 bottom_thickness: float = 4.0
 top_plate_thickness: float = 3.0
 side_margin: float = 6.0
 enclosure_length: float = bracket_plate_length + side_margin * 2.0  # 102.0
-enclosure_width: float = bracket_plate_width + side_margin * 2.0    # 70.0
+enclosure_width: float = bracket_plate_width + side_margin * 2.0    # 70.0 (rear width)
 cavity_height: float = post_height - top_plate_thickness            # 11.0
 
-# Larger radius harmonizes with the curved Aeron bracket while leaving 38 mm of
-# flat wall on the hinge end (clears 29 mm hinge_width with 4.5 mm per side).
-corner_radius: float = 16.0
+# Tapered bracket silhouette parameters:
+# - Rear (-X) lobe: full 70 mm width with R18 shoulder arcs -> 34 mm flat hinge landing
+#   (clears 29 mm hinge_width with 2.5 mm flat margin per side).
+# - Front (+X) nose: sleek 48 mm full semicircular nose (R24), matching the
+#   tapered Aeron bracket in TopView.jpg.
+rear_corner_radius: float = 18.0
+front_nose_radius: float = 24.0    # front outer width = 2 * front_nose_radius = 48.0 mm
 
 # Ergonomic / print-friendly 45° edge chamfers
 body_bottom_chamfer: float = 1.5   # clears bracket lip & eliminates elephant's foot
@@ -99,12 +99,12 @@ door_counterbore_depth: float = 3.0
 door_top_chamfer: float = 1.5      # 45° chamfer prints cleanly upside-down on bed
 door_bottom_chamfer: float = 0.8   # softened seam edge
 
-# Ergonomic finger-lift bevel on the underside of the front (+X) edge
-finger_lift_width: float = 36.0
-finger_lift_depth: float = 2.5     # inward from front edge
+# Ergonomic finger-lift bevel on the underside of the front (+X) nose
+finger_lift_width: float = 24.0
+finger_lift_depth: float = 2.5     # inward from front nose tip
 finger_lift_height: float = 2.5    # upward from door underside
 
-# Corner locating pins on the door's underside (nested in rounded inner corners)
+# Corner locating pins on the door's underside (nested in tapered inner arcs)
 locating_pin_d: float = 6.0
 locating_pin_length: float = 4.0   # taller engagement with self-centering tip
 locating_pin_chamfer: float = 1.0  # conical lead-in chamfer at tip
@@ -158,6 +158,11 @@ hinge_z: float = door_top_z - hinge_knuckle_d / 2.0         # 38.75
 hinge_pivot_x: float = hinge_x + hinge_side * (hinge_knuckle_d / 2.0 - hinge_wall_overlap)
 hinge_pivot_z: float = hinge_z
 
+# Tapered profile arc centers (constant for both outer profile and wall-offset cavity)
+rear_arc_cx: float = -enclosure_length / 2.0 + rear_corner_radius   # -33.0
+rear_arc_cy: float = enclosure_width / 2.0 - rear_corner_radius     # 17.0
+front_arc_cx: float = enclosure_length / 2.0 - front_nose_radius    # +27.0
+
 # Rod center Z and blind termination X (stops cleanly before left mounting screw)
 rod_z: float = total_body_height + door_thickness / 2.0     # 44.0
 rod_entry_x: float = hinge_pivot_x + hinge_side * (hinge_knuckle_d / 2.0)  # -67.5
@@ -171,21 +176,70 @@ rod_end_x: float = (
 # ==========================================================================
 # HELPER FUNCTIONS
 # ==========================================================================
-def rounded_box(
-    length: float,
-    width: float,
+def tapered_bracket_prism(
     height: float,
-    radius: float,
+    inset: float = 0.0,
     bottom_chamfer: float = 0.0,
     top_chamfer: float = 0.0,
 ) -> cq.Workplane:
-    """Box centered in X/Y with z in [0, height], vertical fillets, and optional Z-face chamfers."""
+    """
+    G1 tangent-continuous tapered Aeron-bracket prism spanning z in [0, height].
+    Shrinking both radii by `inset` produces an exact uniform parallel offset
+    because (r_rear - r_front) is invariant.
+    """
+    r_rear = max(rear_corner_radius - inset, 0.5)
+    r_front = max(front_nose_radius - inset, 0.5)
+
+    dx = front_arc_cx - rear_arc_cx
+    dy = -rear_arc_cy
+    dist = math.hypot(dx, dy)
+    phi = math.atan2(dy, dx)
+    # Outward normal angle of the upper (+Y) tangent line
+    theta = phi + math.acos((r_rear - r_front) / dist)
+
+    # Key perimeter points (CCW)
+    p_rb_back = (rear_arc_cx - r_rear, -rear_arc_cy)
+    p_rb_tan = (
+        rear_arc_cx + r_rear * math.cos(-theta),
+        -rear_arc_cy + r_rear * math.sin(-theta),
+    )
+    a_rb_mid = 1.5 * math.pi - theta / 2.0
+    p_rb_mid = (
+        rear_arc_cx + r_rear * math.cos(a_rb_mid),
+        -rear_arc_cy + r_rear * math.sin(a_rb_mid),
+    )
+
+    p_f_bot = (
+        front_arc_cx + r_front * math.cos(-theta),
+        r_front * math.sin(-theta),
+    )
+    p_f_mid = (front_arc_cx + r_front, 0.0)
+    p_f_top = (
+        front_arc_cx + r_front * math.cos(theta),
+        r_front * math.sin(theta),
+    )
+
+    p_rt_tan = (
+        rear_arc_cx + r_rear * math.cos(theta),
+        rear_arc_cy + r_rear * math.sin(theta),
+    )
+    a_rt_mid = (theta + math.pi) / 2.0
+    p_rt_mid = (
+        rear_arc_cx + r_rear * math.cos(a_rt_mid),
+        rear_arc_cy + r_rear * math.sin(a_rt_mid),
+    )
+    p_rt_back = (rear_arc_cx - r_rear, rear_arc_cy)
+
     solid = (
         cq.Workplane("XY")
-        .rect(length, width)
+        .moveTo(*p_rb_back)
+        .threePointArc(p_rb_mid, p_rb_tan)
+        .lineTo(*p_f_bot)
+        .threePointArc(p_f_mid, p_f_top)
+        .lineTo(*p_rt_tan)
+        .threePointArc(p_rt_mid, p_rt_back)
+        .close()
         .extrude(height)
-        .edges("|Z")
-        .fillet(radius)
     )
     if bottom_chamfer > 0.0:
         solid = solid.faces("<Z").edges().chamfer(bottom_chamfer)
@@ -261,9 +315,8 @@ def body_knuckle_gussets() -> cq.Workplane | None:
     total_gap = (n - 1) * hinge_gap
     klen = (hinge_width - total_gap) / n
 
-    # Span from the knuckle center X into the wall by 1.5 mm, tapering down at 45°
     reach = abs(hinge_pivot_x - hinge_x)  # 7.25 mm
-    z_top = hinge_pivot_z                 # 38.75 (inside knuckle body)
+    z_top = hinge_pivot_z                 # 38.75
     z_knuckle_bot = hinge_pivot_z - hinge_knuckle_d / 2.0  # 29.5
     z_base = max(body_bottom_chamfer + 1.0, z_knuckle_bot - reach)  # ~22.25
 
@@ -280,22 +333,13 @@ def body_knuckle_gussets() -> cq.Workplane | None:
                 xDir=(1, 0, 0),
                 normal=(0, 1, 0),
             )
-            # In this plane: local X = global X, local Y = global -Z (since xDir x normal = (0,0,1)?
-            # Let's check: (1,0,0) x (0,1,0) = (0,0,1), wait: xDir x yDir = normal ->
-            # yDir = normal x xDir = (0,1,0) x (1,0,0) = (0,0,-1)!
-            # So local Y = -global Z. Use -z values to place accurately in global Z.
+            # For xDir=(1,0,0), normal=(0,1,0): local Y = -global Z.
             pts = [
                 (x_wall, -z_base),
                 (x_wall, -z_top),
                 (x_outer, -z_knuckle_bot),
             ]
-            gusset = (
-                cq.Workplane(plane)
-                .polyline(pts)
-                .close()
-                .extrude(klen)
-            )
-            # Cut the hinge pin bore clear through the gusset just in case
+            gusset = cq.Workplane(plane).polyline(pts).close().extrude(klen)
             pin_bore = (
                 cq.Workplane(
                     cq.Plane(
@@ -374,7 +418,6 @@ def door_rod_hole() -> cq.Workplane:
       3) Hidden underside M3 self-tapping set-screw pilot hole (`Ø2.8 mm`)
          stopping at the rod centerline so you can optionally lock the rod.
     """
-    # Main blind bore from outside the knuckle to rod_end_x
     bore_start_x = rod_entry_x - 2.0
     bore_len = rod_end_x - bore_start_x
     main_bore = (
@@ -385,7 +428,6 @@ def door_rod_hole() -> cq.Workplane:
         .extrude(bore_len)
     )
 
-    # Counterbored socket for the printable press-fit end plug
     plug_socket = (
         cq.Workplane(
             cq.Plane(origin=(bore_start_x, 0.0, rod_z), xDir=(0, 1, 0), normal=(1, 0, 0))
@@ -394,7 +436,6 @@ def door_rod_hole() -> cq.Workplane:
         .extrude(2.0 + rod_plug_bore_depth)
     )
 
-    # Hidden underside M3 set-screw hole (from door bottom up to rod center)
     setscrew_hole = z_cylinder(
         rod_setscrew_x,
         0.0,
@@ -437,15 +478,13 @@ def rod_retainer_plug() -> cq.Workplane:
 
 
 def front_finger_lift_cutout() -> cq.Workplane:
-    """Ergonomic 45° finger-lift bevel on the underside of the front (+X) door edge."""
+    """Ergonomic 45° finger-lift bevel on the underside of the front (+X) nose."""
     front_x = -hinge_side * enclosure_length / 2.0  # +51.0 when hinge_side == -1
-    # Wedge prism along Y centered at Y = 0
     plane = cq.Plane(
         origin=(0.0, -finger_lift_width / 2.0, 0.0),
         xDir=(1, 0, 0),
         normal=(0, 1, 0),
     )
-    # Remember local Y = -global Z for xDir=(1,0,0), normal=(0,1,0)
     z0 = total_body_height - 0.5
     z1 = total_body_height + finger_lift_height
     x_outer = front_x + (-hinge_side) * 0.5
@@ -455,23 +494,16 @@ def front_finger_lift_cutout() -> cq.Workplane:
         (x_outer, -z1),
         (x_inner, -z0),
     ]
-    return (
-        cq.Workplane(plane)
-        .polyline(pts)
-        .close()
-        .extrude(finger_lift_width)
-    )
+    return cq.Workplane(plane).polyline(pts).close().extrude(finger_lift_width)
 
 
 # ==========================================================================
 # ENCLOSURE BODY
 # ==========================================================================
 def enclosure_body() -> cq.Workplane:
-    body = rounded_box(
-        enclosure_length,
-        enclosure_width,
+    body = tapered_bracket_prism(
         total_body_height,
-        corner_radius,
+        inset=0.0,
         bottom_chamfer=body_bottom_chamfer,
         top_chamfer=collar_rim_chamfer,
     )
@@ -484,16 +516,14 @@ def enclosure_body() -> cq.Workplane:
     if gussets is not None:
         body = body.union(gussets)
 
-    # Collar hollow above the top plate
-    collar_cutout = rounded_box(
-        enclosure_length - 2.0 * wall_thickness,
-        enclosure_width - 2.0 * wall_thickness,
+    # Uniform parallel-offset hollow collar above the top plate
+    collar_cutout = tapered_bracket_prism(
         collar_height + 1.0,
-        max(corner_radius - wall_thickness, 0.5),
+        inset=wall_thickness,
     ).translate((0, 0, top_plate_z1))
     body = body.cut(collar_cutout)
 
-    # Through-holes for the 2 big posts (bottom face up through cavity)
+    # Through-holes for the 2 big posts (UNCHANGED)
     for px in (post_x_left, post_x_right):
         body = body.cut(
             z_cylinder(
@@ -505,7 +535,7 @@ def enclosure_body() -> cq.Workplane:
             )
         )
 
-    # Through-hole for the small 3rd alignment hole/pin
+    # Through-hole for the small 3rd alignment hole/pin (UNCHANGED)
     body = body.cut(
         z_cylinder(
             post_x_left + small_hole_offset_x,
@@ -521,7 +551,7 @@ def enclosure_body() -> cq.Workplane:
     if wall_slots is not None:
         body = body.cut(wall_slots)
 
-    # Holes in the top plate directly above the posts (sized to post diameter)
+    # Holes in the top plate directly above the posts (UNCHANGED)
     for px in (post_x_left, post_x_right):
         body = body.cut(
             z_cylinder(
@@ -545,7 +575,6 @@ def door_knuckle_bridge() -> cq.Workplane | None:
     total_gap = (n - 1) * hinge_gap
     klen = (hinge_width - total_gap) / n
 
-    # Extend 2.0 mm into the door slab so the bridge fuses solidly past door_top_chamfer
     x_slab = hinge_x - hinge_side * 2.0
     bx0 = min(x_slab, hinge_pivot_x)
     bx1 = max(x_slab, hinge_pivot_x)
@@ -571,49 +600,50 @@ def door_knuckle_bridge() -> cq.Workplane | None:
 
 def door_locating_pins() -> cq.Workplane:
     """
-    Four corner locating pins nested concentrically inside the rounded inner
-    collar corners, with 1 mm self-centering lead-in chamfers at their tips.
+    Four locating pins nested concentrically inside the tapered inner collar arcs
+    (2 in the rear shoulder arcs at ±135°, 2 in the front nose arc at ±40°),
+    each with exact `locating_pin_tolerance` wall clearance and a 1 mm lead-in chamfer.
     """
-    inner_half_length = enclosure_length / 2.0 - wall_thickness
-    inner_half_width = enclosure_width / 2.0 - wall_thickness
-    inner_corner_r = max(corner_radius - wall_thickness, 0.5)
+    r_in_rear = rear_corner_radius - wall_thickness    # 15.0
+    r_in_front = front_nose_radius - wall_thickness    # 21.0
+    pin_r = locating_pin_d / 2.0
 
-    # Center of inner corner arc
-    arc_cx = inner_half_length - inner_corner_r
-    arc_cy = inner_half_width - inner_corner_r
-    # Radial distance from arc center so pin clears the curved inner wall by tolerance
-    radial_offset = max(inner_corner_r - locating_pin_d / 2.0 - locating_pin_tolerance, 0.0)
-    diag = radial_offset / math.sqrt(2.0)
+    r_rear_pin = max(r_in_rear - pin_r - locating_pin_tolerance, 0.0)
+    r_front_pin = max(r_in_front - pin_r - locating_pin_tolerance, 0.0)
 
-    offset_x = arc_cx + diag
-    offset_y = arc_cy + diag
+    rear_ang = math.radians(135.0)
+    front_ang = math.radians(40.0)
+
+    centers = [
+        (rear_arc_cx + r_rear_pin * math.cos(rear_ang), rear_arc_cy + r_rear_pin * math.sin(rear_ang)),
+        (rear_arc_cx + r_rear_pin * math.cos(rear_ang), -(rear_arc_cy + r_rear_pin * math.sin(rear_ang))),
+        (front_arc_cx + r_front_pin * math.cos(front_ang), r_front_pin * math.sin(front_ang)),
+        (front_arc_cx + r_front_pin * math.cos(front_ang), -r_front_pin * math.sin(front_ang)),
+    ]
 
     pins: list[cq.Workplane] = []
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            pin = (
-                z_cylinder(
-                    sx * offset_x,
-                    sy * offset_y,
-                    total_body_height - locating_pin_length,
-                    locating_pin_d,
-                    locating_pin_length + 0.5,  # 0.5 mm overlap into door underside
-                )
-                .faces("<Z")
-                .edges()
-                .chamfer(locating_pin_chamfer)
+    for cx, cy in centers:
+        pin = (
+            z_cylinder(
+                cx,
+                cy,
+                total_body_height - locating_pin_length,
+                locating_pin_d,
+                locating_pin_length + 0.5,
             )
-            pins.append(pin)
+            .faces("<Z")
+            .edges()
+            .chamfer(locating_pin_chamfer)
+        )
+        pins.append(pin)
 
     return union_all(pins)
 
 
 def door() -> cq.Workplane:
-    lid = rounded_box(
-        enclosure_length,
-        enclosure_width,
+    lid = tapered_bracket_prism(
         door_thickness,
-        corner_radius,
+        inset=0.0,
         bottom_chamfer=door_bottom_chamfer,
         top_chamfer=door_top_chamfer,
     ).translate((0, 0, total_body_height))
@@ -628,7 +658,7 @@ def door() -> cq.Workplane:
 
     lid = lid.union(door_locating_pins())
 
-    # 2 mounting holes + counterbores (exact verified positions & sizes)
+    # 2 mounting holes + counterbores (UNCHANGED)
     for px in (post_x_left, post_x_right):
         lid = lid.cut(
             z_cylinder(
@@ -719,7 +749,6 @@ def build(part_mode: str = part, open_angle: float = door_open_angle) -> cq.Work
         )
         pin_part = hinge_pin_preview()
 
-        # Position the retainer plug seated in the back of the door knuckle
         plug_seated = (
             rod_retainer_plug()
             .rotate((0, 0, 0), (0, 1, 0), 90.0)
