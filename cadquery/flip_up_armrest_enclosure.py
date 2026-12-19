@@ -1,7 +1,7 @@
 """
 FLIP-UP ARMREST ENCLOSURE (CadQuery — Tapered Aeron-Matched Edition)
 ==========================================================================
-Converted from flip_up_armrest_enclosure_12.scad with:
+Converted from flip_up_armrest_enclosure.scad with:
   1) Tapered Aeron-matched teardrop/stadium silhouette (from TopView.jpg):
        - Full 70 mm width at the rear (-X) lobe covering the left post and
          alignment hole, with a 34 mm flat landing for the 29 mm hinge.
@@ -21,8 +21,8 @@ Converted from flip_up_armrest_enclosure_12.scad with:
 Usage:
   - In CQ-editor / OCP CAD Viewer: run directly (uses `show_object` if present).
   - From CLI:
-      python flip_up_armrest_enclosure_12.py --part both --export-stl out.stl
-      python flip_up_armrest_enclosure_12.py --part assembled --export-step assy.step
+      python flip_up_armrest_enclosure.py --part both --export-stl out.stl
+      python flip_up_armrest_enclosure.py --part assembled --export-step assy.step
 """
 
 from __future__ import annotations
@@ -733,7 +733,9 @@ def build(part_mode: str = part, open_angle: float = door_open_angle) -> cq.Work
         offset_y = enclosure_width + plate_gap
         body_part = enclosure_body().translate((0, -offset_y, 0))
         door_part = door_for_print().translate((0, offset_y, 0))
-        plug_part = rod_retainer_plug().translate((enclosure_length / 2.0 + 15.0, offset_y, 0))
+        plug_part = rod_retainer_plug().translate(
+            (enclosure_length / 2.0 + hinge_knuckle_d + 12.0, offset_y, 0)
+        )
         assy = cq.Assembly(name="flip_up_armrest_enclosure_both")
         assy.add(body_part, name="body")
         assy.add(door_part, name="door")
